@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import axios from 'axios'
 import { useState, useEffect } from 'react'
 import Loader from '../loader/loader.jsx'
-import './productsDetails.css'
+import { useCart } from '../../context/CartContext'
 
 import Layout from '../../layout/layout'
 function productsDetails() {
@@ -11,7 +11,9 @@ function productsDetails() {
   const [product, setProduct] = useState({})
   const [loading, setLoading] = useState()
 
+const { addToCart } = useCart()
 
+const [addedToCart, setAddedToCart] = useState(false)
 
   
 
@@ -27,7 +29,15 @@ function productsDetails() {
     setLoading(false)
   
   }, [id])
- 
+ const handleAddToCart = () => {
+
+  addToCart(product)
+
+  setAddedToCart(true)
+
+  setTimeout(() => setAddedToCart(false), 2000)
+
+}
  
   console.log(product)
 
@@ -46,7 +56,11 @@ function productsDetails() {
         <p className='products-details-descriptions-text'>{product.description}</p>
         <p className='products-details-price'>${product.price}</p>
         <div className='products-details-button-container'>
-        <button className='products-details-button'>Add to Cart</button>
+        <button className='products-details-button' onClick={handleAddToCart}>
+
+  {addedToCart ? 'Added to Cart!' : 'Add to Cart'}
+
+</button>
         </div>
       </div>
     </div>

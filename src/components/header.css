@@ -55,3 +55,35 @@
     font-size: larger;
    
 }
+
+.logo{
+
+    cursor: pointer;
+
+}
+
+
+.cart {
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    padding: 8px 15px;
+
+    background: #007bff;
+
+    color: white;
+
+    border-radius: 20px;
+
+    transition: background 0.3s ease;
+
+}
+
+
+.cart:hover {
+
+    background: #0056b3;
+
+}
